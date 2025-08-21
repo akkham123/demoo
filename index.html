@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>Camera Permission Demo (Safe)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 1.5rem;
+    }
+    button {
+      margin-top: 20px;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+      color: #0f172a;
+      cursor: pointer;
+      width: 100%;
+      max-width: 300px;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    video {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 400px;
+      border: 3px solid #22d3ee;
+      border-radius: 10px;
+    }
+    .warning {
+      margin-top: 20px;
+      background: rgba(244,63,94,0.2);
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #f87171;
+      color: #fecaca;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Claim Your Reward 🎁</h1>
+  <p>
+    Tap below to continue.<br>
+    <strong>This is a safe training demo only.</strong>
+  </p>
+  
+  <button id="startBtn">Claim it</button>
+  
+  <div>
+    <video id="video" autoplay playsinline></video>
+  </div>
+  <div class="warning">
+    <h3>⚠️ Security Training</h3>
+    <p>If this were a malicious site, it could have tricked you into granting camera access without you realizing. Always check:</p>
+    <ul>
+      <li><b>URL:</b> Is it really the official site?</li>
+      <li><b>Context:</b> Does this page truly need your camera?</li>
+      <li><b>Permission prompt:</b> Don’t just tap “Allow.”</li>
+    </ul>
+  </div>
+  
+  <script>
+    const btn = document.getElementById("startBtn");
+    const video = document.getElementById("video");
+
+    btn.addEventListener("click", async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+      } catch (err) {
+        alert("Camera access denied or unavailable.");
+      }
+    });
+  </script>
+</body>
+</html>
